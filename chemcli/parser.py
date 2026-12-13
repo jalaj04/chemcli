@@ -70,18 +70,18 @@ def calculate_molarmass(formula, elements):
         element = find_elements(symbol, elements)
         if element == None:
             raise ValueError("Unknown elements symbol")
-        subtotal = element["atomic_mass"]  * count
+        subtotal = element['atomic_mass']  * count
         total_mass+=subtotal
         breakdown.append({
-            "symbol": element["symbol"],
-            "name": element["name"],
+            "symbol": element['symbol'],
+            "name": element['name'],
             "count": count,
-            "atomic_mass": element["atomic_mass"],
+            "atomic_mass": element['atomic_mass'],
             "subtotal": subtotal
         })
 
     for item in breakdown:
-        item["percent"] = (item["subtotal"] / total_mass) *100
+        item['percent'] = (item['subtotal'] / total_mass) *100
 
     return total_mass, breakdown
 
@@ -96,11 +96,11 @@ def display_molar_mass(formula, total_mass, breakdown):
 
     for item in breakdown:
         table.add_row(
-            f"{item["name"]} ({item["symbol"]})",
-            str(item["count"]),
-            f"{item["atomic_mass"]:.3f}",
-            f"{item["subtotal"]:.3f}",
-            f"{item["percent"]:.2f}%"
+            f"{item['name']} ({item['symbol']})",
+            str(item['count']),
+            f"{item['atomic_mass']:.3f}",
+            f"{item['subtotal']:.3f}",
+            f"{item['percent']:.2f}%"
         )
 
 

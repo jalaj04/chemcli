@@ -15,10 +15,10 @@ def find_elements(query, elements):
     cleanq = query.lower().strip()
 
     for element in elements:
-        if cleanq.isdigit() and element["number"] == int(cleanq):
+        if cleanq.isdigit() and element['number'] == int(cleanq):
             return element
 
-        if element["symbol"].lower() == cleanq or element["name"].lower() == cleanq:
+        if element['symbol'].lower() == cleanq or element['name'].lower() == cleanq:
             return element
 
     return None
@@ -28,15 +28,15 @@ def display_elements(element):
     table.add_column("Property", style="bold cyan")
     table.add_column("Value", style="bold red")
 
-    table.add_row("Atomic Number", str(element["number"]))
-    table.add_row("Atomic Mass", f"{element["atomic_mass"]} u")
-    table.add_row("Category", element["category"])
-    table.add_row("Block / Group / Period", f"{element["block"]}-block | Group {element["group"]} | Period {element["period"]}")
-    table.add_row("Electronic Configuration", element["electronic_configuration"])
+    table.add_row("Atomic Number", str(element['number']))
+    table.add_row("Atomic Mass", f"{element['atomic_mass']} u")
+    table.add_row("Category", element['category'])
+    table.add_row("Block / Group / Period", f"{element['block']}-block | Group {element['group']} | Period {element['period']}")
+    table.add_row("Electronic Configuration", element['electronic_configuration'])
 
     panel = Panel(
         table,
-        title=f"[bold yellow]{element["name"]} ({element["symbol"]}) [/]",
+        title=f"[bold yellow]{element['name']} ({element['symbol']}) [/]",
         expand=False
     )
     console.print(panel)
